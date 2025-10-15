@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Proyectos Canvas Mejorados</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: linear-gradient(to bottom, #a0e0ff, #ffffff);
+  }
+  h1 {
+    color: #1c3faa;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    margin-top: 20px;
+  }
+  canvas {
+    border: 5px solid #1c3faa;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.3);
+    transition: opacity 0.6s ease;
+    background-color: #ffffff;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #1c3faa, #4f6ef7);
+    color: white;
+    padding: 12px 24px;
+    margin: 6px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+  }
+  .btn:hover {
+    background: linear-gradient(135deg, #4f6ef7, #1c3faa);
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+<h1>🎨 Mis Proyectos Canvas</h1>
+
+<div>
+  <button class="btn" onclick="cambiarProyecto('muneco')">Muñeco de Nieve</button>
+  <button class="btn" onclick="cambiarProyecto('nevado')">Día Nevado</button>
+  <button class="btn" onclick="cambiarProyecto('cena')">¿Qué hay de cena?</button>
+  <button class="btn" onclick="cambiarProyecto('conejo')">Dientes de Conejo</button>
+  <button class="btn" onclick="cambiarProyecto('rana')">Rana</button>
+  <button class="btn" onclick="cambiarProyecto('sol')">Sol que Explota</button>
+  <button class="btn" onclick="cambiarProyecto('nubes')">Nubes que se Separan</button>
+  <button class="btn" onclick="cambiarProyecto('estrella')">Estrella Fugaz</button>
+</div>
+
+<canvas id="proyectoCanvas" width="400" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById("proyectoCanvas");
+const ctx = canvas.getContext("2d");
+let animFrame;
+let proyectoActual = null;
+
+// Transición suave
+function fadeTransition(callback) {
+  canvas.style.opacity = 0;
+  setTimeout(()=>{ callback(); canvas.style.opacity = 1; }, 600);
+}
+
+function detenerAnim() {
+  if(animFrame) cancelAnimationFrame(animFrame);
+}
+
+function cambiarProyecto(proyecto) {
+  fadeTransition(()=>{ mostrarProyecto(proyecto); });
+}
+
+function mostrarProyecto(proyecto) {
+  detenerAnim();
+  proyectoActual = proyecto;
+  switch(proyecto) {
+    case 'muneco': dibujarMuneco(); break;
+    case 'nevado': dibujarNevado(); break;
+    case 'cena': dibujarCena(); break;
+    case 'conejo': dibujarConejo(); break;
+    case 'rana': dibujarRana(); break;
+    case 'sol': dibujarSol(); break;
+    case 'nubes': dibujarNubes(); break;
+    case 'estrella': dibujarEstrella(); break;
+  }
+}
+
+// ------------------- Dibujos Originales -------------------
+// 1. Muñeco de nieve
+function dibujarMuneco() {
+  ctx.fillStyle = "rgb(163,241,255)";
+  ctx.fillRect(0,0,400,400);
+  ctx.fillStyle = "rgb(0,255,115)";
+  ctx.fillRect(4,355,393,43);
+  ctx.fillStyle = "rgb(252,252,252)";
+  ctx.beginPath(); ctx.ellipse(200,300,75,75,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(200,200,50,50,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(200,120,37.5,37.5,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="black"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(327,83); ctx.lineTo(245,182); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(100,88); ctx.lineTo(155,182); ctx.stroke();
+}
+
+// 2. Día nevado soleado
+function dibujarNevado() {
+  ctx.fillStyle = "rgb(168,212,237)";
+  ctx.fillRect(0,0,400,400);
+  ctx.fillStyle = "rgb(163,117,26)";
+  ctx.fillRect(0,300,400,100);
+  ctx.fillStyle = "rgb(251,255,3)";
+  ctx.beginPath(); ctx.ellipse(80,64,50,50,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "rgb(247,242,242)";
+  ctx.beginPath(); ctx.ellipse(200,300,75,75,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(200,200,50,50,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(200,120,37.5,37.5,0,0,Math.PI*2); ctx.fill();
+}
+
+// 3. ¿Qué hay de cena?
+function dibujarCena() {
+  ctx.fillStyle = "rgb(255,255,255)";
+  ctx.fillRect(0,0,400,400);
+  ctx.fillStyle = "rgb(240,190,96)";
+  ctx.beginPath(); ctx.ellipse(200,200,175,175,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "rgb(255,210,125)";
+  ctx.beginPath(); ctx.ellipse(200,200,150,150,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "rgb(207,37,37)";
+  [ [83,190],[107,128],[163,91],[230,91],[291,123],[315,181],[291,246],[248,308],[92,254],[139,300],[194,315],[139,209],[205,152],[189,269],[240,209] ]
+  .forEach(([x,y])=>{ctx.beginPath(); ctx.ellipse(x,y,20.5,20.5,0,0,Math.PI*2); ctx.fill()});
+  ctx.fillStyle="rgb(242,150,213)";
+  [ [150,128],[181,102],[109,158],[174,194],[131,241],[225,252],[239,128],[262,177],[317,211],[286,274] ]
+  .forEach(([x,y])=>{ctx.fillRect(x,y,22,24)});
+}
+
+// 4. Dientes de conejo
+function dibujarConejo() {
+  const eyesbuky = 12;
+  const diente = 27;
+  ctx.fillStyle = "rgb(12,40,245)";
+  ctx.fillRect(0,0,400,400);
+  ctx.fillStyle="rgb(201,201,201)";
+  ctx.beginPath(); ctx.ellipse(150,70,30,60,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(240,70,30,60,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(200,170,75,75,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="black";
+  ctx.beginPath(); ctx.ellipse(170,150,eyesbuky/2,eyesbuky/2,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(230,150,eyesbuky/2,eyesbuky/2,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="black"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(150,200); ctx.lineTo(250,200); ctx.stroke();
+  ctx.fillStyle="rgb(247,242,247)";
+  ctx.fillRect(185,200,15,diente); ctx.fillRect(200,200,15,diente);
+}
+
+// 5. Rana loca
+function dibujarRana() {
+  const x=200, y=150;
+  ctx.fillStyle="rgb(30,204,91)"; ctx.fillRect(0,0,400,400);
+  ctx.beginPath(); ctx.ellipse(x,y,100,50,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x-50,y-50,20,20,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+50,y-50,20,20,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="white";
+  ctx.beginPath(); ctx.ellipse(x-50,y-50,15,15,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+50,y-50,15,15,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="black";
+  ctx.beginPath(); ctx.ellipse(x,y,65,30,0,0,Math.PI*2); ctx.fill();
+  ctx.fillRect(x-55,y-52,10,10);
+  ctx.fillRect(x+45,y-52,10,10);
+}
+
+// 6. Sol que explota
+function dibujarSol() {
+  let sunSize=10;
+  function anim() {
+    ctx.fillStyle="rgb(82,222,240)"; ctx.fillRect(0,0,400,400);
+    ctx.fillStyle="rgb(255,204,0)"; ctx.beginPath();
+    ctx.ellipse(200,298,sunSize,sunSize,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="rgb(76,168,67)"; ctx.fillRect(0,300,400,100);
+    sunSize+=1;
+    animFrame=requestAnimationFrame(anim);
+  }
+  anim();
+}
+
+// 7. Nubes que se separan
+function dibujarNubes() {
+  let leftX=170, rightX=230, sunRadius=100;
+  function anim() {
+    ctx.fillStyle="rgb(184,236,255)"; ctx.fillRect(0,0,400,400);
+    ctx.fillStyle="rgb(255,170,0)"; ctx.beginPath(); ctx.ellipse(200,100,sunRadius,sunRadius,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="white";
+    ctx.beginPath();
+    ctx.ellipse(leftX,150,63,48.5,0,0,Math.PI*2);
+    ctx.ellipse(leftX+62,150,35,30,0,0,Math.PI*2);
+    ctx.ellipse(leftX-62,150,35,30,0,0,Math.PI*2);
+    ctx.ellipse(rightX,100,63,48.5,0,0,Math.PI*2);
+    ctx.ellipse(rightX+62,100,35,30,0,0,Math.PI*2);
+    ctx.ellipse(rightX-62,100,35,30,0,0,Math.PI*2);
+    ctx.fill();
+    sunRadius+=2; leftX-=1; rightX+=1;
+    animFrame=requestAnimationFrame(anim);
+  }
+  anim();
+}
+
+// 8. Estrella fugaz
+function dibujarEstrella() {
+  let xPos=-5, yPos=2, zPos=0, aPos=-1;
+  function anim() {
+    ctx.fillStyle="rgb(29,40,115)"; ctx.fillRect(0,0,400,400);
+    ctx.fillStyle="rgb(255,242,0)";
+    ctx.beginPath(); ctx.ellipse(xPos,yPos,5,5,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(zPos,aPos,5,5,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="rgb(8,242,47)"; ctx.fillRect(100,100,100,100);
+    xPos+=5; yPos+=4; zPos=xPos+5; aPos=yPos+4;
+    animFrame=requestAnimationFrame(anim);
+  }
+  anim();
+}
+
+</script>
+</body>
+</html>
